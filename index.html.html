@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Révision Équations 4ème</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 min-h-screen text-slate-800">
+
+    <nav class="bg-slate-900 text-white p-4 shadow-lg sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto flex justify-between items-center">
+            <span class="font-bold text-xl">MathMaster <span class="text-indigo-400">4ème</span></span>
+            <i class="fas fa-calculator text-indigo-400"></i>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto p-4 space-y-8">
+        
+        <!-- Section Leçon avec ton image -->
+        <section class="bg-white rounded-2xl shadow-md overflow-hidden border border-slate-200">
+            <div class="p-4 bg-indigo-50 border-b border-indigo-100">
+                <h2 class="font-bold text-indigo-900 flex items-center gap-2">
+                    <i class="fas fa-book-open"></i> Rappel de cours
+                </h2>
+            </div>
+            <div class="p-2">
+                <img src="image1.JPEG" alt="Rappel Equations" class="w-full h-auto rounded-lg shadow-sm" onerror="this.src='https://placehold.co/800x400?text=Image1.JPEG+introuvable'">
+            </div>
+        </section>
+
+        <!-- Section Quiz Interactif -->
+        <section class="bg-white rounded-2xl shadow-xl p-6 border border-slate-200">
+            <h2 class="text-2xl font-bold text-center mb-6">Résous cette équation</h2>
+            
+            <div id="equation-display" class="bg-slate-900 text-white rounded-xl p-8 text-center text-4xl font-mono font-bold mb-8">
+                Chargement...
+            </div>
+
+            <div class="space-y-6">
+                <!-- Étape 1 -->
+                <div id="step-1" class="step-container active">
+                    <label class="block font-bold mb-2">1. Regrouper les x à gauche (ax - cx) :</label>
+                    <div class="flex gap-4 items-center">
+                        <div class="relative flex-1">
+                            <input type="number" id="val-1" class="w-full p-4 border-2 rounded-xl text-xl text-center focus:border-indigo-500 outline-none">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 font-bold text-slate-400">x</span>
+                        </div>
+                        <button onclick="checkStep1()" class="bg-indigo-600 text-white px-6 py-4 rounded-xl font-bold hover:bg-indigo-700">Vérifier</button>
+                    </div>
+                    <div id="fb-1" class="mt-2 font-semibold"></div>
+                </div>
+
+                <!-- Étape 2 -->
+                <div id="step-2" class="step-container hidden">
+                    <label class="block font-bold mb-2">2. Regrouper les nombres à droite (d - b) :</label>
+                    <div class="flex gap-4 items-center">
+                        <input type="number" id="val-2" class="flex-1 p-4 border-2 rounded-xl text-xl text-center focus:border-indigo-500 outline-none">
+                        <button onclick="checkStep2()" class="bg-indigo-600 text-white px-6 py-4 rounded-xl font-bold hover:bg-indigo-700">Vérifier</button>
+                    </div>
+                    <div id="fb-2" class="mt-2 font-semibold"></div>
+                </div>
+
+                <!-- Étape 3 -->
+                <div id="step-3" class="step-container hidden">
+                    <label class="block font-bold mb-2 text-emerald-700">3. Valeur finale de x :</label>
+                    <div class="flex gap-4 items-center">
+                        <div class="relative flex-1">
+                            <span class="absolute left-4 top-1/2 -translate-y-1/2 font-bold text-slate-400">x =</span>
+                            <input type="number" id="val-3" step="0.01" class="w-full pl-12 p-4 border-2 rounded-xl text-xl text-center focus:border-emerald-500 outline-none">
+                        </div>
+                        <button onclick="checkStep3()" class="bg-emerald-600 text-white px-6 py-4 rounded-xl font-bold hover:bg-emerald-700">Valider</button>
+                    </div>
+                    <div id="fb-3" class="mt-2 font-semibold"></div>
+                    
+                    <button onclick="generateEquation()" class="mt-6 w-full py-4 border-2 border-slate-300 rounded-xl font-bold hover:bg-slate-50 transition-colors">
+                        <i class="fas fa-redo mr-2"></i> Autre équation
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
